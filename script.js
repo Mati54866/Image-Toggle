@@ -1,32 +1,26 @@
-const increase = document.getElementById(`increase`);
-const restart = document.getElementById(`restart`);
-const decrease = document.getElementById(`decrease`);
-const myLabel = document.getElementById(`myLabel`);
-let count = 0;
+const myBtn = document.getElementById(`myBtn`);
+const mylabel1 = document.getElementById(`mylabel1`);
+const mylabel2 = document.getElementById(`mylabel2`);
+const mylabel3 = document.getElementById(`mylabel3`);
 
-increase.onclick = function () {
-  count++;
-  myLabel.textContent = count;
-};
-decrease.onclick = function () {
-  if (count > 0) {
-    count--;
-    myLabel.textContent = count;
-  }
-};
-restart.onclick = function () {
-  count = 0;
-  myLabel.textContent = count;
+const min = 1;
+const max = 8;
+let randomNum1;
+let randomNum2;
+let randomNum3;
+myBtn.onclick = function () {
+  randomNum1 = Math.floor(Math.random() * max) + min;
+  randomNum2 = Math.floor(Math.random() * max) + min;
+  randomNum3 = Math.floor(Math.random() * max) + min;
+  mylabel1.textContent = randomNum1;
+  mylabel2.textContent = randomNum2;
+  mylabel3.textContent = randomNum3;
 };
 
-document.addEventListener(`keydown`, keyFunctionality);
+document.addEventListener(`keydown`, btnInt);
 
-function keyFunctionality(e) {
-  if (e.key === `i` || e.key === `I`) {
-    increase.onclick();
-  } else if (e.key === `d` || e.key === `D`) {
-    decrease.onclick();
-  } else if (e.key === `r` || e.key === `R`) {
-    restart.onclick();
+function btnInt(e) {
+  if (e.key === `Enter`) {
+    myBtn.onclick();
   }
 }
