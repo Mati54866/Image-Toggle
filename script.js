@@ -1,26 +1,23 @@
-const myBtn = document.getElementById(`myBtn`);
-const mylabel1 = document.getElementById(`mylabel1`);
-const mylabel2 = document.getElementById(`mylabel2`);
-const mylabel3 = document.getElementById(`mylabel3`);
-
-const min = 1;
-const max = 8;
-let randomNum1;
-let randomNum2;
-let randomNum3;
-myBtn.onclick = function () {
-  randomNum1 = Math.floor(Math.random() * max) + min;
-  randomNum2 = Math.floor(Math.random() * max) + min;
-  randomNum3 = Math.floor(Math.random() * max) + min;
-  mylabel1.textContent = randomNum1;
-  mylabel2.textContent = randomNum2;
-  mylabel3.textContent = randomNum3;
-};
-
-document.addEventListener(`keydown`, btnInt);
-
-function btnInt(e) {
-  if (e.key === `Enter`) {
-    myBtn.onclick();
+const checkbox = document.getElementById(`checkbox`);
+const visabtn = document.getElementById(`visabtn`);
+const masterbtn = document.getElementById(`masterbtn`);
+const paypalbtn = document.getElementById(`paypalbtn`);
+const mybtn = document.getElementById(`mybtn`);
+const myp = document.getElementById(`myp`);
+const myp2 = document.getElementById(`myp2`);
+mybtn.onclick = function () {
+  if (checkbox.checked) {
+    myp.textContent = `You are subscribed`;
+  } else {
+    myp.textContent = `You are Not subscribed`;
   }
-}
+  if (visabtn.checked) {
+    myp2.textContent = `You are paying with Visa`;
+  } else if (masterbtn.checked) {
+    myp2.textContent = `You are paying with Mastercard `;
+  } else if (paypalbtn.checked) {
+    myp2.textContent = `You are paying with Paypal `;
+  } else {
+    myp2.textContent = `You must select a  payment method`;
+  }
+};
