@@ -1,23 +1,30 @@
-const checkbox = document.getElementById(`checkbox`);
-const visabtn = document.getElementById(`visabtn`);
-const masterbtn = document.getElementById(`masterbtn`);
-const paypalbtn = document.getElementById(`paypalbtn`);
-const mybtn = document.getElementById(`mybtn`);
-const myp = document.getElementById(`myp`);
-const myp2 = document.getElementById(`myp2`);
-mybtn.onclick = function () {
-  if (checkbox.checked) {
-    myp.textContent = `You are subscribed`;
+const minNum = 1;
+const maxNum = 100;
+const answer = Math.floor(Math.random() * (maxNum - (minNum + 1)) + minNum);
+
+let attempts = 0;
+let guess;
+let running = true;
+while (running) {
+  guess = prompt(`Guess a number between ${minNum} - ${maxNum}`);
+  guess = Number(guess);
+
+  if (isNaN(guess)) {
+    window.alert(`Please enter a valid number`);
+  } else if (guess < minNum || guess > maxNum) {
+    window.alert(`Please enter a valid number`);
   } else {
-    myp.textContent = `You are Not subscribed`;
+    attempts++;
+    if (guess < answer) {
+      window.alert(`TOO LOW TRY AGAIN!`);
+    } else if (guess > answer) {
+      window.alert(`TOO HIGH TRY AGAIN!`);
+    } else {
+      window.alert(
+        `CORRECT! The answer was ${answer}. It took you ${attempts} attempts`,
+      );
+      running = false;
+    }
   }
-  if (visabtn.checked) {
-    myp2.textContent = `You are paying with Visa`;
-  } else if (masterbtn.checked) {
-    myp2.textContent = `You are paying with Mastercard `;
-  } else if (paypalbtn.checked) {
-    myp2.textContent = `You are paying with Paypal `;
-  } else {
-    myp2.textContent = `You must select a  payment method`;
-  }
-};
+  console.log(answer);
+}
