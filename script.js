@@ -1,19 +1,22 @@
-const textBox = document.getElementById(`textBox`);
-const toFahrenheit = document.getElementById(`toFahrenheit`);
-const toCelsius = document.getElementById(`toCelsius`);
-const myp = document.getElementById(`myp`);
-let temp;
+function updateClock() {
+  const now = new Date();
+  // Format time
+  let hours = now.getHours();
+  const meridiem = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12 || 12;
+  hours = hours.toString().padStart(2, "0");
+  const minutes = now.getMinutes().toString().padStart(2, "0");
+  const seconds = now.getSeconds().toString().padStart(2, "0");
+  const timeString = `${hours}:${minutes}:${seconds} ${meridiem}`;
 
-function convert() {
-  if (toFahrenheit.checked) {
-    temp = Number(textBox.value);
-    temp = (temp * 9) / 5 + 32;
-    myp.textContent = temp.toFixed(1) + `°F`;
-  } else if (toCelsius.checked) {
-    temp = Number(textBox.value);
-    temp = (temp - 32) * (5 / 9);
-    myp.textContent = temp.toFixed(1) + `°C`;
-  } else {
-    myp.textContent = `Select a unit`;
-  }
+  // Format date
+  const options = { year: "numeric", month: "long", day: "numeric" };
+  const dateString = now.toLocaleDateString(undefined, options);
+
+  // Update HTML content
+  document.getElementById("clock").textContent = timeString;
+  document.getElementById("date").textContent = dateString;
 }
+
+updateClock();
+setInterval(updateClock, 1000);
