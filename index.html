@@ -4,16 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>StopWatch</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div id="clock-container">
-        <div id="clock">00:00:00</div>
-        <div id="date">January 1, 1970</div>
+    <h1 id="myh1">StopWatch</h1>
+    <div id="container">
+        <div id="display">00:00:00:00</div>
+        <div id="controls">
+            <button id="startbtn" onclick="start()">Start</button>
+            <button id="stopbtn" onclick="stop()">Stop</button>
+            <button id="restartbtn" onclick="restart()">Restart</button>
+        </div>
     </div>
-    <script src="script.js"></script>
+    <script src="sccript.js"></script>
 </body>
 
 </html>
