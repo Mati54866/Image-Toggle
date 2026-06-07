@@ -4,21 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StopWatch</title>
+    <title>Rock-Paper-Scissors</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1 id="myh1">StopWatch</h1>
-    <div id="container">
-        <div id="display">00:00:00:00</div>
-        <div id="controls">
-            <button id="startbtn" onclick="start()">Start</button>
-            <button id="stopbtn" onclick="stop()">Stop</button>
-            <button id="restartbtn" onclick="restart()">Restart</button>
-        </div>
+    <h1>Rock - Paper - Scissors</h1>
+    <div class="choices">
+        <button onclick="playGame(`Rock`)">👊</button>
+        <button onclick="playGame(`Paper`)">✋</button>
+        <button onclick="playGame(`Scissors`)">✌</button>
     </div>
-    <script src="sccript.js"></script>
+
+    <div id="playerDisplay">PLAYER:</div>
+    <div id="computerDisplay">COMPUTER:</div>
+    <div id="resultDisplay"></div>
+
+    <div class="scoreDisplay">
+        Player Score:
+        <span id="playerScoreDisplay">0</span>
+    </div>
+
+    <div class="scoreDisplay">
+        Computer Score:
+        <span id="computerScoreDisplay">0</span>
+    </div>
+    <script src="script.js"></script>
 </body>
 
 </html>
